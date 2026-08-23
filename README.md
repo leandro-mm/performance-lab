@@ -69,9 +69,9 @@ O GC divide a heap em 3 gerações para otimizar o desempenho, baseado no princ�
 | Método Antes | Método Depois | 
 | -------- | -------- | 
 | <img width="622" height="309" alt="image" src="https://github.com/user-attachments/assets/4b1370d1-6aa3-4a46-bb8f-ae5952f176da" />    | <img width="617" height="348" alt="image" src="https://github.com/user-attachments/assets/64ff9af5-b275-4997-a307-fb66343b2d07" />   | 
-| Tempo de execução (ms)  2.777.949.893 | Tempo de execução (ms)  2.832.136  | 
-| Desvio padrão 50.821.082  |Desvio padrão  92.393| 
-| Memória  6,34 GB|Memória 3,75 MB| 
+
+<img width="1167" height="193" alt="image" src="https://github.com/user-attachments/assets/885cbbe4-82e2-4381-ad9e-97dd9bb8c7c2" />
+
 
 ## Benefícios Demonstrados
 - Economia de Memória: ≈99,94% menos alocações com StringBuilder;
