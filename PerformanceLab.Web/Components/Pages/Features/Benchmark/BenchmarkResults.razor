@@ -1,10 +1,29 @@
 @using System.Globalization
 @using PerformanceLab.Web.Models
+@inject IBenchmarkDownloadService DownloadService
+@inject IJSRuntime JSRuntime
+
+
+
 @if (Result != null)
 {
     <div class="card mt-4">
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
             <span>📊 Resultados do Benchmark</span>
+            <button class="btn btn-sm btn-light" @onclick="CloseHandler">✕</button>
+        </div>
+        <div>
+            <button class="btn btn-sm btn-success me-2" @onclick="DownloadHtmlReport" title="Baixar relatório HTML completo"
+                    disabled="@IsDownloading">
+                @if (IsDownloading)
+                {
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                }
+                else
+                {
+                    <span>📥 Baixar HTML</span>
+                }
+            </button>
             <button class="btn btn-sm btn-light" @onclick="CloseHandler">✕</button>
         </div>
         <div class="card-body">
@@ -50,6 +69,8 @@
 @code {
     [Parameter] public BenchmarkResultDto? Result { get; set; }
     [Parameter] public EventCallback OnClose { get; set; }
+    private bool IsDownloading { get; set; }
+    private string? ErrorMessage { get; set; }
 
     private async Task CloseHandler()
     {
@@ -72,5 +93,38 @@
         }
 
         return $"{bytes:N2} {sizes[order]}";
+    }
+
+    private async Task DownloadHtmlReport()
+    {
+        try
+        {
+            IsDownloading = true;
+            ErrorMessage = null;
+            StateHasChanged();
+
+            // Verifica se o arquivo existe antes de tentar baixar
+            if (!DownloadService.FileExists())
+            {
+                var path = DownloadService.GetReportPath();
+                ErrorMessage = $"Arquivo de relatório não encontrado em: {path}";
+                return;
+            }
+
+            var fileBytes = await DownloadService.GetBenchmarkHtmlReportAsync();
+            var fileName = DownloadService.GetDefaultFileName();
+
+            await JSRuntime.InvokeVoidAsync("downloadFile", fileName, Convert.ToBase64String(fileBytes));
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = $"Erro ao baixar relatório: {ex.Message}";
+            Console.WriteLine($"Erro ao baixar relatório: {ex.Message}");
+        }
+        finally
+        {
+            IsDownloading = false;
+            StateHasChanged();
+        }
     }
 }

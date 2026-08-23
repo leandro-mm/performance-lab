@@ -16,6 +16,8 @@ builder.Services.AddRazorComponents()
 
 builder.Services.AddHostedService<MetricsCollector>();
 
+builder.Services.AddScoped<IBenchmarkDownloadService, BenchmarkDownloadService>();
+
 builder.Services.AddSignalR();
 builder.Services.AddControllers();
 
