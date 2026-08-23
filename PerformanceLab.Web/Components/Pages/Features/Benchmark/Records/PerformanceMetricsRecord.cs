@@ -1,4 +1,4 @@
-public record PerformanceMetrics
+public record PerformanceMetricsRecord
 {
     public DateTime Timestamp { get; init; }
     public long MemoryUsedMB { get; init; }

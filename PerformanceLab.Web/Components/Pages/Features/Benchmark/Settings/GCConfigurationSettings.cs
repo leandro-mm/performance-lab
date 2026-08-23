@@ -1,22 +1,22 @@
 using System.Runtime;
-public static class GCConfiguration
+public static class GCConfigurationSettings
 {
     private const string CONFIG_SECTION = "RuntimeOptions:GCSettings";
     private const string SERVER_GC_KEY = "ServerGC";
     private const string LATENCY_MODE_KEY = "LatencyMode";
 
-    public static GCOptions ConfigureGC(
+    public static GCOptionsSettings ConfigureGC(
         this IConfiguration configuration,
         IServiceCollection services)
     {
         // 1. Ler configurações
-        GCOptions gcOptions = LoadGCOptions(configuration);
+        GCOptionsSettings gcOptions = LoadGCOptions(configuration);
 
         // 2. Aplicar configurações do GC no runtime
         ApplyGCConfiguration(gcOptions);
 
         // 3. Registrar para uso posterior via DI
-        services.Configure<GCOptions>(
+        services.Configure<GCOptionsSettings>(
             configuration.GetSection(CONFIG_SECTION)
         );
 
@@ -26,7 +26,7 @@ public static class GCConfiguration
         return gcOptions;
     }
 
-    private static void ApplyGCConfiguration(GCOptions options)
+    private static void ApplyGCConfiguration(GCOptionsSettings options)
     {
         // Configurar Server GC
         if (options.IsServerGC)
@@ -56,9 +56,9 @@ public static class GCConfiguration
         }
     }
 
-    private static GCOptions LoadGCOptions(IConfiguration configuration)
+    private static GCOptionsSettings LoadGCOptions(IConfiguration configuration)
     {
-        var options = new GCOptions();
+        var options = new GCOptionsSettings();
 
         var section = configuration.GetSection(CONFIG_SECTION);
         if (section.Exists())
@@ -80,7 +80,7 @@ public static class GCConfiguration
         return IsServerGCEnabled() ? "Server GC" : "Workstation GC";
     }
 
-    public static void LogGCConfiguration(ILogger logger, GCOptions options)
+    public static void LogGCConfiguration(ILogger logger, GCOptionsSettings options)
     {
         logger.LogInformation(
             "🚀 GC Configuration: ServerGC={ServerGC}, LatencyMode={LatencyMode}, " +
