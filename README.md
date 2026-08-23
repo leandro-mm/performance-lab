@@ -29,7 +29,8 @@ Projeto idealizado para analisar e comparar o impacto de diferentes abordagens d
 ---  
 
 ## Arquitetura
-<img width="626" height="158" alt="image" src="https://github.com/user-attachments/assets/434ed5a5-ea9e-4b7a-911a-efec0ac1d717" />
+<img width="466" height="313" alt="image" src="https://github.com/user-attachments/assets/b5e43f8d-8cec-4c40-a3f9-503c7cea2ea1" />
+
 
 
 ---  
@@ -66,20 +67,18 @@ O GC divide a heap em 3 gerações para otimizar o desempenho, baseado no princ�
 |  Padrão .NET |  Padrão para aplicações autônomas (exe)   |  Padrão para aplicações ASP.NET Core   |
 
 ---  
+## BenchmarkDotNet
 | Método Antes | Método Depois | 
 | -------- | -------- | 
 | <img width="622" height="309" alt="image" src="https://github.com/user-attachments/assets/4b1370d1-6aa3-4a46-bb8f-ae5952f176da" />    | <img width="617" height="348" alt="image" src="https://github.com/user-attachments/assets/64ff9af5-b275-4997-a307-fb66343b2d07" />   | 
 
 <img width="1167" height="193" alt="image" src="https://github.com/user-attachments/assets/885cbbe4-82e2-4381-ad9e-97dd9bb8c7c2" />
-
+[Vídeo Demonstrativo](https://youtu.be/GuOLIaj-vM8)
 
 ## Benefícios Demonstrados
 - Economia de Memória: ≈99,94% menos alocações com StringBuilder;
 - Redução de GC: Menos coleções = melhor performance;
 - Visualização em Tempo Real: Identificação imediata de problemas
-
-## [Vídeo Demonstrativo](https://youtu.be/GuOLIaj-vM8)
-Verifique o uso de memória aumentando, a CPU oscilando e uma enorme diferença nos números de Gen0/Gen1/Gen2.
 
 ---  
 
