@@ -1,4 +1,4 @@
-@page "/Dashboard"
+@page "/"
 @rendermode InteractiveServer
 @inject NavigationManager Navigation
 @inject IJSRuntime JSRuntime
@@ -117,6 +117,7 @@
     </div>
 
     <!-- Benchmark Results Modal -->
+
     @if (_benchmarkResult != null)
     {
         <BenchmarkResults Result="@_benchmarkResult" OnClose="() => { _benchmarkResult = null; }" />
