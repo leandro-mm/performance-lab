@@ -7,14 +7,14 @@ var builder = WebApplication.CreateBuilder(args);
 var gcOptions = builder.Configuration.ConfigureGC(builder.Services);
 
 var logger = LoggerFactory.Create(cfg => cfg.AddConsole()).CreateLogger("Program");
-GCConfiguration.LogGCConfiguration(logger, gcOptions);
+GCConfigurationSettings.LogGCConfiguration(logger, gcOptions);
 
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-builder.Services.AddHostedService<MetricsCollector>();
+builder.Services.AddHostedService<MetricsCollectorService>();
 
 builder.Services.AddScoped<IBenchmarkDownloadService, BenchmarkDownloadService>();
 

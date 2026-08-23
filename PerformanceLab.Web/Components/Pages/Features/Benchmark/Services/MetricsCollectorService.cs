@@ -1,19 +1,18 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.SignalR;
-using Microsoft.Extensions.Options;
 using PerformanceLab.Web.Hubs;
 
-public class MetricsCollector : BackgroundService
+public class MetricsCollectorService : BackgroundService
 {
-    private readonly ILogger<MetricsCollector> _logger;
+    private readonly ILogger<MetricsCollectorService> _logger;
     private readonly IHubContext<MetricsHub> _hubContext;
     private readonly TimeSpan _interval = TimeSpan.FromSeconds(2);
-    private readonly GCOptions _gcOptionsDirect;
+    private readonly GCOptionsSettings _gcOptionsDirect;
 
-    public MetricsCollector(
-        ILogger<MetricsCollector> logger,
+    public MetricsCollectorService(
+        ILogger<MetricsCollectorService> logger,
         IHubContext<MetricsHub> hub,
-        GCOptions gcOptionsDirect)
+        GCOptionsSettings gcOptionsDirect)
     {
         _logger = logger;
         _hubContext = hub;
@@ -45,7 +44,7 @@ public class MetricsCollector : BackgroundService
 
     }
 
-    private PerformanceMetrics CollectMetrics()
+    private PerformanceMetricsRecord CollectMetrics()
     {
         var process = Process.GetCurrentProcess();
 
@@ -65,7 +64,7 @@ public class MetricsCollector : BackgroundService
         // configurações injetadas
         var isServerGC = AppContext.TryGetSwitch("System.GC.Server", out var serverGC) && serverGC;
 
-        return new PerformanceMetrics
+        return new PerformanceMetricsRecord
         {
             Timestamp = DateTime.UtcNow,
             MemoryUsedMB = totalMemory / (1024 * 1024),

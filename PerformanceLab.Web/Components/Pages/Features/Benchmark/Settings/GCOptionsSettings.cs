@@ -1,4 +1,4 @@
-public class GCOptions
+public class GCOptionsSettings
 {
     public bool IsServerGC { get; set; } = true;
     public string LatencyMode { get; set; } = "Interactive";

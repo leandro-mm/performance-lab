@@ -138,8 +138,8 @@
 
 @code {
 
-    private PerformanceMetrics? _currentMetrics;
-    private List<PerformanceMetrics> _history = new();
+    private PerformanceMetricsRecord? _currentMetrics;
+    private List<PerformanceMetricsRecord> _history = new();
     private HubConnection? _hubConnection;
     private bool _isConnected = false;
     private string _statusMessage = "Aguardando conexão...";
@@ -183,7 +183,7 @@
                    return Task.CompletedTask;
                };
 
-        _hubConnection.On<PerformanceMetrics>("ReceiveMetrics", metrics =>
+        _hubConnection.On<PerformanceMetricsRecord>("ReceiveMetrics", metrics =>
                         {
                             // InvokeAsync muda para a thread do Dispatcher do Blazor
                             InvokeAsync(() =>
@@ -201,7 +201,7 @@
                             });
                         });
 
-        _hubConnection.On<List<PerformanceMetrics>>("ReceiveHistory", history =>
+        _hubConnection.On<List<PerformanceMetricsRecord>>("ReceiveHistory", history =>
                 {
                     InvokeAsync(() =>
                     {

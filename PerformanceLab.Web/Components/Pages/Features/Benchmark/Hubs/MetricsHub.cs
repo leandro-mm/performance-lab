@@ -4,8 +4,8 @@ namespace PerformanceLab.Web.Hubs;
 
 public class MetricsHub : Hub
 {
-    private static readonly List<PerformanceMetrics> _history = new();
-    public async Task SendMetricsAsync(PerformanceMetrics metrics)
+    private static readonly List<PerformanceMetricsRecord> _history = new();
+    public async Task SendMetricsAsync(PerformanceMetricsRecord metrics)
     {
         _history.Add(metrics);
         if (_history.Count > 100) _history.RemoveAt(0);
